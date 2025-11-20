@@ -1,5 +1,5 @@
+use anyhow::{Context, Result};
 use clap::Parser;
-use anyhow::{Result, Context};
 use std::fs;
 use std::path::PathBuf;
 
@@ -7,11 +7,9 @@ use std::path::PathBuf;
 #[command(name = "md2html")]
 #[command(about = "Convert markdown files to HTML")]
 struct Args {
-    /// Input markdown file
     #[arg(short, long)]
     input: PathBuf,
 
-    /// Output HTML file (defaults to input with .html extension)
     #[arg(short, long)]
     output: Option<PathBuf>,
 }
@@ -33,7 +31,11 @@ fn main() -> Result<()> {
     fs::write(&output, html_content)
         .with_context(|| format!("Failed to write HTML file: {}", output.display()))?;
 
-    println!("Successfully converted {} to {}", args.input.display(), output.display());
+    println!(
+        "Successfully converted {} to {}",
+        args.input.display(),
+        output.display()
+    );
 
     Ok(())
 }
